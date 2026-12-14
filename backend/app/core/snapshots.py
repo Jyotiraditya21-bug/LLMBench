@@ -60,7 +60,7 @@ def build_evaluation_snapshot(
         "dataset_fingerprint": _fingerprint(dataset_payload),
         "prompt": prompt_payload,
         "prompt_fingerprint": _fingerprint(prompt_payload),
-        "models": sorted(models),
+        "models": sorted(set(models)),
         "pricing_version": PRICING_VERSION,
         "judge_version": JUDGE_VERSION,
     }
@@ -75,6 +75,7 @@ def snapshots_are_compatible(
     return bool(
         baseline
         and comparison
+        and baseline.get("schema_version") == comparison.get("schema_version")
         and baseline.get("dataset_fingerprint")
         == comparison.get("dataset_fingerprint")
         and baseline.get("models") == comparison.get("models")
