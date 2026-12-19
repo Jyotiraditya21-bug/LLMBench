@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Any, Optional
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -7,7 +7,7 @@ from backend.app.models.regression import RegressionReport
 from backend.app.schemas.regression import RegressionReportCreate
 
 
-class CRUDRegressionReport(CRUDBase[RegressionReport, RegressionReportCreate, Any := None]):
+class CRUDRegressionReport(CRUDBase[RegressionReport, RegressionReportCreate, Any]):
     """CRUD repository for Regression Reports."""
 
     async def get_by_runs(
